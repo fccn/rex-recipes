@@ -63,7 +63,7 @@ task execute => sub {
       $result = run "$command --defaults-file=$defaults_file $schema < $tmp_file";
    }
    elsif ($password) {
-      $result = run "$command -u$user -p$password $schema < $tmp_file";
+      $result = run "$command --user=\"$user\" --password=\"$password\" $schema < $tmp_file";
    }
    else {
       $result = run "$command -u$user $schema < $tmp_file";
@@ -95,7 +95,7 @@ task mysqladmin => sub {
       $result = run "mysqladmin --defaults-file=$defaults_file $param->{command}";
    }
    elsif ($password) {
-      $result = run "mysqladmin -u$user -p$password $param->{command}";
+      $result = run "mysqladmin --user=\"$user\" --password=\"$password\" $param->{command}";
    }
    else {
       $result = run "mysqladmin -u$user $param->{command}";
